@@ -1,0 +1,21 @@
+from collections import deque
+
+# (missionaries on left, cannibals on left, boat: 1 = left)
+start, goal = (3,3,1), (0,0,0)
+
+def safe(m, c):
+    return (m == 0 or m >= c) and (m == 3 or 3-m >= 3-c)
+
+q, seen = deque([(start, [start])]), {start}
+
+while q:
+    (m,c,b), path = q.popleft()
+    if (m,c,b) == goal:
+        print(*path, sep="\n")
+        break
+    d = -1 if b else 1
+    for x, y in [(1,0), (2,0), (0,1), (0,2), (1,1)]:
+        s = (m+d*x, c+d*y, 1-b)
+        if 0 <= s[0] <= 3 and 0 <= s[1] <= 3 and safe(s[0], s[1]) and s not in seen:
+            seen.add(s)
+            q.append((s, path + [s]))

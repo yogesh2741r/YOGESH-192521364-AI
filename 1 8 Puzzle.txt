@@ -1,0 +1,25 @@
+from collections import deque
+
+start, goal = "123406758", "123456780"   # 0 = blank
+q, seen = deque([(start, [start])]), {start}
+
+while q:
+    s, path = q.popleft()
+    if s == goal:
+        for p in path:
+            print(p[:3], p[3:6], p[6:], sep="\n", end="\n\n")
+        break
+    i = s.index("0")
+    r, c = divmod(i, 3)
+    for dr, dc in ((1,0), (-1,0), (0,1), (0,-1)):
+        x, y = r+dr, c+dc
+        if 0 <= x < 3 and 0 <= y < 3:
+            t = list(s)
+            j = 3*x + y
+            t[i], t[j] = t[j], t[i]
+            t = "".join(t)
+            if t not in seen:
+                seen.add(t)
+                q.append((t, path + [t]))
+else:
+    print("No solution")

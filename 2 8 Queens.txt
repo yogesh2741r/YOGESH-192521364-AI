@@ -1,0 +1,12 @@
+def solve(cols):
+    r = len(cols)
+    if r == 8:
+        return cols
+    for c in range(8):
+        if all(c != x and abs(c-x) != r-i for i, x in enumerate(cols)):
+            res = solve(cols + [c])
+            if res:
+                return res
+
+for c in solve([]):
+    print(". "*c + "Q " + ". "*(7-c))
